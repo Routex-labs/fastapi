@@ -1,4 +1,36 @@
-# backend
+# fastapi (보존본)
+
+**이 서버는 더 이상 서빙하지 않는다.** 2026-08-21 컷오버로 Cloud Run의 `navigation-api`가
+[Routex-labs/backend](https://github.com/Routex-labs/backend)(Spring Boot)를 서빙한다. 앱이 보는
+주소는 바뀌지 않았다 — 새 서비스로 옮기지 않고 같은 서비스의 이미지를 바꿨다.
+
+## 그런데 왜 지우지 않았나
+
+세 가지가 여기에만 있다.
+
+| 무엇 | 어디 | 누가 쓰나 |
+|---|---|---|
+| 원본 도면 데이터 12개 층 | `resources/studio/thehyundai-seoul-dabeeo/` | 아래 둘의 입력 |
+| 시드·변환 파이프라인 | `scripts/seed/`, `scripts/transform/` | 스프링의 `tools/load_real_data.py`가 이게 만든 SQLite를 읽는다 |
+| 복도 지름길 생성기 | `scripts/transform/build_corridor_shortcuts.py` | 클라이언트의 `corridor_shortcuts_data.dart`를 만든다 |
+
+`scripts/`는 `app/`의 모델·설정·지오 모듈을 물고 있어서 서버 코드만 떼어낼 수 없다. 그래서
+**서버가 아니라 데이터 파이프라인으로** 통째로 남긴다.
+
+되돌릴 이미지 태그는 백엔드 저장소의 `docs/migration/배포.md`에 있다.
+
+## 되살리려면
+
+```bash
+python -m venv .venv && .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python -m scripts.seed.reset_and_seed
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8001
+```
+
+---
+
+## 원래 README
 
 FastAPI 기반 실내 내비게이션 API 서버.
 
